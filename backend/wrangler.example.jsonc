@@ -1,0 +1,19 @@
+{
+  // Copy this to ROOT wrangler.jsonc ONLY after D1 + Turnstile are provisioned.
+  "name": "samannirou",
+  "main": "./backend/worker.js",
+  "compatibility_date": "2026-12-26",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
+    "html_handling": "auto-trailing-slash"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "samannirou-rfq",
+      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+    }
+  ]
+}
