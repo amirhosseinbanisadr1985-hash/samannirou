@@ -129,3 +129,11 @@ body{background:#fff}
  .hero-blue::before{background-size:100% 100%,100% auto;background-position:center,center bottom;opacity:.38}
  .hero-blue .wrap{padding:35px 0 170px}
 }
+
+/* Contact and RFQ, December 2026 */
+.contact-address{font-size:16px!important;font-weight:650;color:#183c50!important;line-height:2.2!important}
+.contact-number{display:inline-block;font:700 17px/1.6 sans-serif;direction:ltr;unicode-bidi:isolate;color:#146b82;margin-inline:8px}
+.rfq-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px}
+#rfqResult #rfqText{direction:rtl;background:white}
+.contactcols .card.padded{box-shadow:0 6px 24px #0e30400c}
+@media(max-width:700px){.rfq-actions .btn{width:100%}}
