@@ -1,0 +1,18 @@
+{
+  "name": "samannirou",
+  "main": "./backend/worker.js",
+  "compatibility_date": "2026-12-26",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
+    "html_handling": "auto-trailing-slash"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "samannirou-rfq",
+      "database_id": "c977b76f-0e46-47c2-8c59-dca17f5f2200"
+    }
+  ]
+}
