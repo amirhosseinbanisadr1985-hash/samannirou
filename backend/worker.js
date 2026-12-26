@@ -17,7 +17,7 @@ async function allowRate(env,request){
  const now=Math.floor(Date.now()/1000);
  // Conditional update avoids accepting unlimited repeated submissions.
  await env.DB.prepare("INSERT OR IGNORE INTO rfq_rate_limit(visitor_hash,window_start,count) VALUES (?1,?2,0)").bind(key,now).run();
- await env.DB.prepare("UPDATE rfq_rate_limit SET window_start = CASE WHEN window_start<?2 THEN ?3 ELSE window_start END, count = CASE WHEN window_start<?2 THEN 1 ELSE count+1 END WHERE visitor_hash=?1 AND (window_start<?2 OR count < 4)").bind(key,now-900,now).run();
+ await env.DB.prepare("UPDATE rfq_rate_limit SET window_start = CASE WHEN window_start<?2 THEN ?3 ELSE window_start END, count = CASE WHEN window_start<?2 THEN 1 ELSE MIN(count+1, 5) END WHERE visitor_hash=?1").bind(key,now-900,now).run();
  const row=await env.DB.prepare("SELECT count,window_start FROM rfq_rate_limit WHERE visitor_hash=?1").bind(key).first();
  return row && row.count<=4 && row.window_start>=now-900;
 }
