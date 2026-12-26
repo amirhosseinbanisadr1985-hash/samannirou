@@ -1,0 +1,14 @@
+# Do not publish backend sources, migrations, instructions or Git internals
+backend/**
+.git/**
+.github/**
+README.md
+CONTENT_MANIFEST.json
+*.zip
+*.sql
+wrangler.jsonc
+wrangler.toml
+node_modules/**
+.env*
+.dev.vars*
+.assetsignore
