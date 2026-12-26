@@ -109,3 +109,23 @@ body{background:#fff}
 
 .hero-blue::before{background-image:linear-gradient(90deg, #04152d 0%, #04152dcc 35%, #04152d22 100%),url('assets/brand-hero.webp')}
 .project-home-link .tile-more{display:block;padding:0 23px 20px}.project-home-link:hover{transform:translateY(-3px)}.brandlogo img{object-position:center 25%}
+
+/* Brand artwork presented at controlled scale to retain legibility */
+.hero-blue{background:radial-gradient(circle at 22% 55%,#143c69 0%,#061a34 58%,#04142c 100%)}
+.hero-blue::before{
+ background-image:linear-gradient(90deg,transparent 0%,#061a3438 54%,#061a3400 100%),url('assets/brand-hero.webp');
+ background-size:100% 100%,52% auto;
+ background-repeat:no-repeat;
+ background-position:center,left center;
+ opacity:.9;
+}
+.hero-blue .wrap{padding:60px 0}
+.hero-blue .wrap h1,.hero-blue .wrap p,.hero-blue .wrap .kicker,.hero-blue .heroactions{max-width:49%}
+@media(max-width:850px){
+ .hero-blue::before{background-size:100% 100%,74% auto;opacity:.52;background-position:center,left bottom}
+ .hero-blue .wrap h1,.hero-blue .wrap p,.hero-blue .wrap .kicker,.hero-blue .heroactions{max-width:100%}
+}
+@media(max-width:620px){
+ .hero-blue::before{background-size:100% 100%,100% auto;background-position:center,center bottom;opacity:.38}
+ .hero-blue .wrap{padding:35px 0 170px}
+}
