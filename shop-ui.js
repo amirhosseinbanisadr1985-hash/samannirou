@@ -39,7 +39,6 @@ function renderCategories(){
   inner.append(wrap("div","tag","گروه تخصصی تجهیزات"),wrap("h3","",group.title),wrap("p","",group.description));
   const ul=wrap("ul","spec-list");
   for(const item of group.items){
-   if(query && !itemMatches({...group,title:item,description:"",items:[],checks:[]},query)&&active==="all"){}
    const li=wrap("li");
    const link=wrap("a","",item);link.href=createRfqUrl(item);
    li.append(link);ul.append(li);
