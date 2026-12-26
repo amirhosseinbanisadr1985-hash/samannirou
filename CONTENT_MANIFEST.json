@@ -1,0 +1,25 @@
+{
+  "source": "WordPress public content from supplied DirectAdmin backup",
+  "snapshot": "2026-12-24",
+  "published_pages": 10,
+  "published_products": 6,
+  "published_posts": 0,
+  "projects_from_old_project_page": 5,
+  "media_included": [
+    "amol.webp",
+    "cat.webp",
+    "chamestan.webp",
+    "gascore.webp",
+    "goharbaran.webp",
+    "hero.webp",
+    "hospital.webp",
+    "logo.webp",
+    "mtu.webp",
+    "mwm1.webp",
+    "mwm2.webp",
+    "perkins.webp",
+    "ramian.webp",
+    "solar.webp"
+  ],
+  "privacy": "Public content only; passwords, customers and raw SQL excluded"
+}
