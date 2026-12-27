@@ -10,8 +10,8 @@ body{background:#f4f8fc}.catalog-header{background:#071d35;color:white}.catalog-
 <body><header class="catalog-header"><div class="wrap"><a href="index.html"><strong>سامان نیرو | SAMAN NIRO</strong></a><nav><a href="generators.html">بازگشت به ژنراتورها</a> · <a href="contact.html#rfq">ثبت استعلام</a></nav></div></header>
 <main><section class="catalog-head"><div class="wrap"><span>GENERATOR CATALOG</span><h1 id="pageTitle">مشاهده انواع ژنراتورها</h1><p>نمونه مدل‌های قابل جست‌وجو در منابع فروش؛ قیمت نهایی و امکان تأمین تنها پس از بررسی کارشناسی اعلام می‌شود.</p></div></section>
 <div class="wrap catalog-page"><nav id="categories" class="catalog-menu" aria-label="انواع ژنراتور"></nav><div class="catalog-intro"><div><h2>مدل‌ها و پیشنهادهای قابل بررسی</h2><p id="catalogStatus" role="status">در حال بررسی منابع اطلاعات...</p></div></div>
-<div class="catalog-grid" id="catalogGrid"><p class="catalog-loading">در حال دریافت اطلاعات...</p></div>
-<div class="catalog-notice">قیمت‌های خارجی، در صورت اتصال مجاز API و ثبت نرخ ارز، فقط «قیمت محاسباتی اولیه» هستند؛ هزینه حمل، گمرک، مالیات، کارمزد و شرایط تحویل در آن منظور نشده و قیمت قطعی فروش محسوب نمی‌شوند.</div>
+<p id="fxInfo" class="catalog-notice" style="margin-top:0" role="status">نرخ دلار و یورو از TGJU به ریال دریافت، به تومان تبدیل و با ضریب ۱٫۰۵ محاسبه می‌شود؛ قیمت کالا نیز در ضریب ۱٫۱۰ ضرب می‌شود. در صورت قطع منبع، قیمت نمایش داده نمی‌شود.</p><div class="catalog-grid" id="catalogGrid"><p class="catalog-loading">در حال دریافت اطلاعات...</p></div>
+<div class="catalog-notice">قیمت‌های خارجی، در صورت اتصال مجاز API و دریافت معتبر نرخ TGJU، فقط «قیمت محاسباتی اولیه» هستند؛ هزینه حمل، گمرک، مالیات، کارمزد و شرایط تحویل در آن منظور نشده و قیمت قطعی فروش محسوب نمی‌شوند.</div>
 <h2>جست‌وجوی مستقیم در منابع</h2><div class="catalog-references" id="sourceLinks"></div>
 <div class="catalog-rfq"><h2>مدل یا مشخصات موردنظرت را پیدا نکردی؟</h2><p>نام برند، مدل، توان و تعداد را در فرم استعلام وارد کن تا کارشناسان سامان نیرو امکان تأمین را بررسی کنند.</p><a id="quoteCategory" href="contact.html#rfq">ثبت درخواست استعلام تخصصی ←</a></div>
 <p class="catalog-footnote">سامان نیرو نمایندگی رسمی برندهای ذکرشده یا فروشنده مستقیم آگهی‌های خارجی تلقی نمی‌شود، مگر اینکه در پیشنهاد رسمی جداگانه تأیید شود. اطلاعات بازار از منابع مستقل اخذ می‌شود.</p>
@@ -30,6 +30,11 @@ document.getElementById("quoteCategory").href="contact.html?item="+encodeURIComp
 const nav=document.getElementById("categories");
 for(const [id,g] of Object.entries(groups)){const a=document.createElement("a");a.href="?type="+id;a.textContent=g.title;if(g===cat)a.setAttribute("aria-current","page");nav.append(a);}
 const root=document.getElementById("catalogGrid"),status=document.getElementById("catalogStatus");
+fetch("/api/fx",{headers:{"Accept":"application/json"}}).then(r=>r.json()).then(fx=>{
+ const el=document.getElementById("fxInfo");
+ if(fx.ready)el.textContent="نرخ TGJU (تومان): دلار "+new Intl.NumberFormat("fa-IR").format(fx.USD)+" ← با ۵٪ افزایش: "+new Intl.NumberFormat("fa-IR").format(fx.adjustedUSD)+" | یورو "+new Intl.NumberFormat("fa-IR").format(fx.EUR)+" ← با ۵٪ افزایش: "+new Intl.NumberFormat("fa-IR").format(fx.adjustedEUR)+"؛ زمان دریافت: "+new Date(fx.fetchedAt).toLocaleString("fa-IR")+"؛ این نرخ‌ها برای برآوردند.";
+ else el.textContent="نرخ معتبر TGJU در دسترس نیست؛ قیمت تومانی نمایش داده نمی‌شود و استعلام فعال است.";
+}).catch(()=>{document.getElementById("fxInfo").textContent="اتصال TGJU موقتاً در دسترس نیست؛ قیمت‌ها استعلامی است.";});
 const refs=document.getElementById("sourceLinks");
 for(const [name,url] of Object.entries({
 "جست‌وجو در eBay":"https://www.ebay.com/sch/i.html?_nkw="+encodeURIComponent(cat.ebay),
@@ -53,7 +58,7 @@ const body=node("div","catalog-body");
 body.append(node("small","catalog-source","آگهی مرجع: "+item.source),node("h2","",item.title));
 if(item.originalPrice)body.append(node("p","","قیمت منبع: "+item.originalPrice+" "+item.currency));
 const info=node("div","catalog-price");
-if(item.estimatedToman){info.append(node("strong","","حدود "+new Intl.NumberFormat("fa-IR").format(item.estimatedToman)+" تومان"),node("small","","برآورد با ۱۰٪ افزایش و نرخ ارز ثبت‌شده، بدون حمل و عوارض"));}
+if(item.estimatedToman){info.append(node("strong","","حدود "+new Intl.NumberFormat("fa-IR").format(item.estimatedToman)+" تومان"),node("small","","برآورد بر اساس نرخ TGJU با ۵٪ افزایش نرخ ارز و ۱۰٪ افزایش قیمت کالا؛ بدون حمل و عوارض"));}
 else info.append(node("strong","","قیمت تومانی: استعلام"));
 body.append(info);
 const quote=node("a","catalog-action","استعلام همین مدل ←");quote.href="contact.html?item="+encodeURIComponent(item.title)+"#rfq";body.append(quote);
