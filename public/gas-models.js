@@ -13,6 +13,14 @@ export const GAS_MODELS=[
  {id:"mwm-tcg2020-v12",brand:"MWM",model:"TCG 2020 V12",powerKW:1200,electric:"در حدود 1000 تا 1200 kWe، وابسته به نسل/تنظیم",frequency:"50 Hz",fuel:"گاز طبیعی",cylinders:"V12",condition:"new-used",source:"https://www.mwm.net/en/gas-engines-gensets/gas-engine-tcg-2020/",note:"توان دقیق نیازمند کد نسخه و دیتاشیت است."},
  {id:"mwm-tcg2020-v16",brand:"MWM",model:"TCG 2020 V16",powerKW:1560,electric:"حدود 1560 kWe برای نسخه‌های مشخص 50 Hz",frequency:"50 Hz",fuel:"گاز طبیعی",cylinders:"V16",condition:"new-used",source:"https://www.mwm.net/en/gas-engines-gensets/gas-engine-tcg-2020/",note:"در نسخه‌های مختلف ظرفیت و راندمان تفاوت دارد."},
  {id:"mwm-tcg2032-v12",brand:"MWM",model:"TCG 2032 V12",powerKW:3333,electric:"3333 kWe در مشخصات مرجع 50 Hz",frequency:"50 Hz",fuel:"گاز طبیعی",cylinders:"V12",condition:"new-used",source:"https://www.mwm.net/en/gas-engines-gensets/gas-engine-tcg-2032/",note:"سری V16 این خانواده در 50Hz بالاتر از 4MW بوده و در گروه اصلی قرار نگرفته است."},
- {id:"wartsila-9l34sg",brand:"Wärtsilä",model:"9L34SG (نسخه تاریخی)",powerKW:4343,electric:"4343 kWe در بروشور تاریخی؛ کمی بالاتر از سقف 4MW",frequency:"50 Hz، در منبع تاریخی",fuel:"گاز طبیعی",cylinders:"9 سیلندر خطی",condition:"used-inquiry",source:"https://www.wartsila.com/energy/solutions/engine-power-plants/wartsila-34sg-gas-engine",note:"این مدل در ظرفیت 1 تا 4MW قرار نمی‌گیرد و صرفاً برای استعلام موردی نمایش داده می‌شود. در مدل‌های کنونی 34SG کوچک‌ترین توان 5.84MW است. دستگاه یا موجودی تأییدشده‌ای معرفی نشده است."}
+ {id:"wartsila-9l34sg",brand:"Wärtsilä",model:"9L34SG",powerKW:4343,electric:"4343 kWe در مشخصات نسخه مرجع؛ بالاتر از سقف 4MW",frequency:"50 Hz، در مشخصات مرجع",fuel:"گاز طبیعی",cylinders:"9 سیلندر خطی",condition:"used-inquiry",source:"https://www.wartsila.com/energy/solutions/engine-power-plants/wartsila-34sg-gas-engine",note:"این مدل در ظرفیت 1 تا 4MW قرار نمی‌گیرد و صرفاً برای استعلام موردی نمایش داده می‌شود. در مدل‌های کنونی 34SG کوچک‌ترین توان 5.84MW است. دستگاه یا موجودی تأییدشده‌ای معرفی نشده است."}
 ];
+// Illustrative AI-generated imagery, shared across models of each manufacturer.
+// These are NOT verified photographs of the precise model or inventory.
+export const BRAND_IMAGES={
+ Caterpillar:"assets/caterpillar-g3516a.png",
+ Jenbacher:"assets/jenbacher-j620.png",
+ MWM:"assets/mwm-tcg2032.png",
+ "Wärtsilä":"assets/wartsila-34sg.png"
+};
 export const MODEL_BRANDS=["Jenbacher","Caterpillar","Wärtsilä","MWM"];
