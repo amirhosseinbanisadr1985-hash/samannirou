@@ -3,6 +3,7 @@
 <title>کاتالوگ ژنراتورها | سامان نیرو</title><meta name="description" content="مرور نمونه مدل‌ها و منابع فروش ژنراتورهای گازسوز، دیزلی و موتوربرق کوچک، همراه با درخواست استعلام در سامان نیرو.">
 <link rel="stylesheet" href="style.css">
 <style>
+.gas-model-image{display:block;width:100%;height:190px;object-fit:cover}.gas-model-card{overflow:hidden}
 .gas-filters{display:flex;flex-wrap:wrap;gap:12px;margin:17px 0}.gas-filters select,.gas-filters input{padding:10px 12px;border:1px solid #c6d9e7;border-radius:9px;min-width:170px;background:#fff}.gas-model-card .catalog-body{gap:8px}.gas-brand{color:#14719d;font:800 12px Arial,sans-serif}.gas-power{color:#0a4b70;font-size:23px}.gas-condition{color:#317a70!important;font-weight:700}.gas-quote-action{display:block;text-align:center;padding:11px;border:1px solid #accde2;border-radius:9px;color:#0b628d;font-size:12px;font-weight:800}
 
 body{background:#f4f8fc}.catalog-header{background:#071d35;color:white}.catalog-header .wrap{padding:21px 0;display:flex;align-items:center;justify-content:space-between;gap:14px}.catalog-header a{color:#eaf5ff}.catalog-head{background:linear-gradient(120deg,#0b3153,#071c33);color:white;padding:55px 0}.catalog-head h1{font-size:clamp(29px,4vw,47px);line-height:1.55}.catalog-head p{max-width:760px;color:#c9e0ed}.catalog-menu{display:flex;gap:10px;flex-wrap:wrap;margin:25px 0}.catalog-menu a{background:#fff;border:1px solid #cfe0ec;padding:9px 16px;border-radius:20px;font-size:12px;color:#125577;font-weight:800}.catalog-menu a[aria-current="page"]{background:#1474a9;color:white}.catalog-page{padding:45px 0 90px}.catalog-intro{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.catalog-intro p{color:#567082}.catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:27px}.catalog-card{background:white;border:1px solid #d5e5ee;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}.catalog-card img{width:100%;height:175px;object-fit:cover}.catalog-body{padding:20px;display:flex;flex-direction:column;flex:1}.catalog-body h2{font-size:18px;line-height:1.7;margin:5px 0}.catalog-body p{color:#637b8d;font-size:13px;margin:9px 0}.catalog-price{background:#eef6fa;border-radius:9px;padding:12px;font-size:13px;margin:12px 0}.catalog-price strong{color:#126b9e;font-size:17px;display:block}.catalog-action{display:block;background:#126e9f;color:white!important;border-radius:9px;text-align:center;padding:11px;font-size:12px;font-weight:800;margin-top:auto}.catalog-source{font-size:11px;color:#637788}.catalog-notice{margin:20px 0;padding:16px 21px;border-radius:12px;background:#e8f2f8;color:#345a73;font-size:13px}.catalog-references{display:flex;gap:10px;flex-wrap:wrap}.catalog-references a{border:1px solid #9ec6de;border-radius:9px;padding:10px 15px;color:#145d84;background:#fff;font-size:13px}.catalog-rfq{margin-top:42px;padding:23px;background:#0a2b47;color:white;border-radius:17px}.catalog-rfq a{display:inline-block;background:#e8b76a;color:#061a2f;border-radius:9px;padding:11px 20px;font-weight:800;margin-top:10px}.catalog-loading{color:#637b8d;padding:25px}.catalog-empty{padding:32px;background:#fff;border:1px solid #d6e5ee;border-radius:16px;color:#486779;grid-column:1/-1}.catalog-footnote{font-size:12px;color:#677989;line-height:2;margin:25px 0}.catalog-price small{display:block;color:#567084;font-size:10px}
@@ -19,7 +20,7 @@ body{background:#f4f8fc}.catalog-header{background:#071d35;color:white}.catalog-
 <p class="catalog-footnote">سامان نیرو نمایندگی رسمی برندهای ذکرشده یا فروشنده مستقیم آگهی‌های خارجی تلقی نمی‌شود، مگر اینکه در پیشنهاد رسمی جداگانه تأیید شود. اطلاعات بازار از منابع مستقل اخذ می‌شود.</p>
 </div></main>
 <script type="module">
-import {GAS_MODELS,MODEL_BRANDS} from "./gas-models.js";
+import {GAS_MODELS,MODEL_BRANDS,BRAND_IMAGES} from "./gas-models.js";
 const type=new URLSearchParams(location.search).get("type")||"gas";
 const types={
  gas:{title:"ژنراتورهای گازسوز نیروگاهی",rfq:"ژنراتور گازسوز نیروگاهی"},
@@ -39,7 +40,7 @@ const root=document.getElementById("catalogGrid");
 const status=document.getElementById("catalogStatus");
 const sourceLinks=document.getElementById("sourceLinks");
 document.getElementById("fxInfo")?.remove();
-document.querySelector(".catalog-notice").textContent="این صفحه کاتالوگ فنی است و هیچ قیمت، موجودی یا سال ساخت تأییدنشده‌ای برای فروش نمایش نمی‌دهد؛ دستگاه نو و دست‌دوم فقط با استعلام و مدارک مربوط به همان دستگاه قابل بررسی‌اند.";
+document.querySelector(".catalog-notice").textContent="این صفحه کاتالوگ فنی بدون قیمت است. تصاویر محصولات با هوش مصنوعی تولید شده‌اند و عکس واقعی یا تأییدشده مدل یا موجودی نیستند؛ دستگاه نو و دست‌دوم فقط با استعلام و بررسی مدارک قابل تأییدند.";
 const n=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
 if(type==="gas"){
  const filters=n("div","gas-filters");
@@ -57,6 +58,7 @@ if(type==="gas"){
  (x.brand+" "+x.model+" "+x.electric).toLowerCase().includes(q));
  for(const item of found){
  const card=n("article","catalog-card gas-model-card");
+ const img=n("img","gas-model-image");img.src=BRAND_IMAGES[item.brand]||"assets/generator-gas.webp";img.alt="تصویر مفهومی هوش مصنوعی از ژنراتور "+item.brand+"؛ تصویر واقعی مدل یا دستگاه عرضه‌شده نیست";img.loading="lazy";img.onerror=()=>{img.onerror=null;img.src="assets/generator-gas.webp"};card.append(img);
  const body=n("div","catalog-body");
  const brand=n("div","gas-brand",item.brand);
  const title=n("h2","",item.model);
