@@ -74,9 +74,61 @@ async function submit(request,env,ctx){
  })().catch(e=>console.log("notification update failed")));
  return out({ok:true,id:q.id,message:"درخواست شما ثبت شد؛ کد پیگیری را نگه دارید."},201);
 }
+
+// Optional live-source integration for the generator catalog.
+// No credentials, prices, or FX rates are invented: everything is sourced or configured.
+const generatorQueries={
+ gas:"gas generator Jenbacher Caterpillar",
+ diesel:"industrial diesel generator",
+ small:"portable gasoline inverter generator"
+};
+async function generatorCatalog(request,env){
+ const type=new URL(request.url).searchParams.get("type")||"gas";
+ if(!Object.prototype.hasOwnProperty.call(generatorQueries,type))return respond(400,"گروه ژنراتور نامعتبر است.");
+ const rates={USD:Number(env.FX_USD_TOMAN),EUR:Number(env.FX_EUR_TOMAN)};
+ const updated=Date.parse(env.FX_UPDATED_AT||"");
+ const validUpdated=Number.isFinite(updated)&&Date.now()-updated>=0&&Date.now()-updated<8*86400000;
+ const activeRates=validUpdated?rates:{};
+ const state={ok:true,type,provider:"ebay",connected:false,priceReady:validUpdated,markupPercent:10,items:[],
+  note:"قیمت‌ها فقط برآورد اولیه از آگهی‌های خارجی هستند؛ حمل، گمرک و تأیید تأمین جداگانه بررسی می‌شوند."};
+ if(!env.EBAY_CLIENT_ID||!env.EBAY_CLIENT_SECRET)return out(state);
+ try{
+  const basic=btoa(env.EBAY_CLIENT_ID+":"+env.EBAY_CLIENT_SECRET);
+  const auth=await fetch("https://api.ebay.com/identity/v1/oauth2/token",{
+   method:"POST",headers:{"Authorization":"Basic "+basic,"Content-Type":"application/x-www-form-urlencoded"},
+   body:"grant_type=client_credentials&scope=https%3A%2F%2Fapi.ebay.com%2Foauth%2Fapi_scope"
+  });
+  if(!auth.ok)return out({...state,note:"دسترسی API منبع هنوز تأیید یا فعال نشده است."});
+  const token=(await auth.json()).access_token;
+  if(!token)return out(state);
+  const url=new URL("https://api.ebay.com/buy/browse/v1/item_summary/search");
+  url.searchParams.set("q",generatorQueries[type]);
+  url.searchParams.set("limit","20");
+  url.searchParams.set("filter","buyingOptions:{FIXED_PRICE}");
+  const response=await fetch(url.toString(),{
+   headers:{"Authorization":"Bearer "+token,"X-EBAY-C-MARKETPLACE-ID":"EBAY_US","Accept":"application/json"}
+  });
+  if(!response.ok)return out({...state,note:"منبع پاسخ قیمت معتبر نداد. استعلام فعال است."});
+  const data=await response.json();
+  const items=[];
+  for(const item of data.itemSummaries||[]){
+   const price=Number(item.price?.value),currency=item.price?.currency;
+   const dest=String(item.itemWebUrl||"");
+   if(!Number.isFinite(price)||price<=0||!["USD","EUR"].includes(currency)||!/^https:\/\/(www\.)?ebay\.com\//i.test(dest))continue;
+   const fx=Number(activeRates[currency]);
+   const estimatedToman=Number.isFinite(fx)&&fx>0?Math.round(price*fx*1.10):null;
+   items.push({title:clean(item.title,160),source:"eBay",url:dest,image:/^https:\/\//.test(item.image?.imageUrl||"")?item.image.imageUrl:null,
+    originalPrice:price,currency,estimatedToman});
+   if(items.length>=6)break;
+  }
+  return out({...state,connected:true,items});
+ }catch{return out({...state,note:"اتصال موقتاً در دسترس نیست؛ از استعلام استفاده کنید."});}
+}
+
 export default {
  async fetch(request,env,ctx){
   const u=new URL(request.url);
+  if(u.pathname==="/api/generators"&&request.method==="GET")return generatorCatalog(request,env);
   if(u.pathname==="/api/rfq/status"&&request.method==="GET"){
    return out({ready:Boolean(env.DB&&env.RATE_LIMIT_SECRET&&env.TURNSTILE_SECRET&&env.TURNSTILE_SITE_KEY),turnstileSiteKey:env.TURNSTILE_SITE_KEY||null});
   }
