@@ -2,8 +2,13 @@
   "name": "samannirou",
   "main": "./backend/worker.js",
   "compatibility_date": "2026-12-26",
+
+  "vars": {
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAHC6cDRX5m0CBv4l"
+  },
+
   "assets": {
-    "directory": ".",
+    "directory": "./public",
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"],
     "html_handling": "auto-trailing-slash"
