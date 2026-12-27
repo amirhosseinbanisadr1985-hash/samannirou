@@ -266,3 +266,41 @@ body{background:#fff}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
+
+/* Saman Niro — photo-led landing & three commercial divisions */
+.sn-hero{min-height:620px;background:#082338;position:relative}
+.sn-hero::before,.hero-v3.sn-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(4,16,30,.94) 0%,rgba(4,16,30,.72) 42%,rgba(4,16,30,.12) 100%),url('assets/amol.webp') center center / cover no-repeat!important;opacity:1!important;transform:none!important;animation:none!important}
+.sn-hero::after,.hero-v3.sn-hero::after{display:none!important}
+.sn-hero-layout{position:relative;z-index:2;min-height:620px;display:flex;align-items:center;padding:85px 0!important}
+.sn-hero-copy{max-width:620px;width:62%;position:relative;z-index:2}
+.sn-hero .sn-hero-label{display:block;color:#86c9ff;letter-spacing:1.6px;font:700 11px/1.7 Arial,sans-serif}
+.sn-hero .sn-hero-copy h1{max-width:none!important;margin:11px 0!important;font-size:clamp(54px,7vw,100px)!important;line-height:1.2!important;color:#fff}
+.sn-hero .sn-hero-copy h2{color:#fff;font-size:clamp(21px,2.1vw,30px);line-height:1.65;margin:10px 0}
+.sn-hero .sn-hero-copy p{max-width:590px!important;color:#e3edf5;font-size:16px;line-height:2.1}
+.sn-hero .sn-hero-copy .heroactions{max-width:none!important}
+.sn-hero .btn.primary{background:#087eb9;color:#fff}
+.sn-hero-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:27px}
+.sn-hero-tags span{font-size:11px;border:1px solid #ffffff4d;color:#eef6fa;padding:5px 12px;border-radius:20px;background:#031c3290}
+.sn-main-categories{padding:85px 0!important;background:#f7fafc}
+.sn-main-categories .sectionhead{margin-bottom:28px}
+.sn-category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.sn-category-card{background:#fff;border-radius:20px;overflow:hidden;border:1px solid #dae7ef;box-shadow:0 12px 33px #0b31500c;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.sn-category-card:hover{transform:translateY(-5px);box-shadow:0 18px 42px #0b315024}
+.sn-category-card>img{width:100%;height:220px;object-fit:cover}
+.sn-category-content{padding:23px;display:flex;flex-direction:column;flex:1}
+.sn-category-content>span{font:800 10px Arial,sans-serif;color:#187bad;letter-spacing:1px}
+.sn-category-content h3{font-size:22px;line-height:1.5;margin:13px 0 7px}
+.sn-category-content p{color:#627480;font-size:13px;line-height:2;flex:1}
+.sn-category-content>div{display:flex;align-items:center;gap:17px;margin-top:17px}
+.sn-text-action{font-size:13px;font-weight:800;color:#156a92}
+.sn-shop-groups{background:#f1f7fa}
+.sn-shop-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.sn-shop-three article{background:#fff;border:1px solid #d5e5ee;border-radius:17px;padding:27px;scroll-margin-top:115px;display:flex;flex-direction:column;min-height:315px}
+.sn-shop-three article>span{color:#278ab7;font:800 25px Arial,sans-serif}
+.sn-shop-three h3{font-size:21px;line-height:1.6;margin:15px 0 4px}
+.sn-shop-three p{font-size:13px;color:#597080;line-height:2;flex:1}
+.sn-shop-three .btn{align-self:flex-start;white-space:normal}
+.brandlogo{width:58px;height:58px;background:#061528}
+.brandlogo img{object-fit:contain;object-position:center}
+@media(max-width:900px){.sn-category-grid,.sn-shop-three{grid-template-columns:1fr 1fr}.sn-hero-copy{width:80%}}
+@media(max-width:700px){.sn-hero,.sn-hero-layout{min-height:590px}.sn-hero::before,.hero-v3.sn-hero::before{background:linear-gradient(180deg,rgba(5,18,33,.88) 0%,rgba(5,18,33,.72) 62%,rgba(5,18,33,.28) 100%),url('assets/amol.webp') center bottom/cover no-repeat!important}.sn-hero-layout{padding:68px 0 80px!important;align-items:flex-start}.sn-hero-copy{width:100%}.sn-hero .sn-hero-copy h1{font-size:56px!important}.sn-hero .sn-hero-copy h2{font-size:23px}.sn-category-grid,.sn-shop-three{grid-template-columns:1fr}.sn-main-categories{padding:55px 0!important}.sn-category-card>img{height:185px}}
