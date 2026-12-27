@@ -10,8 +10,14 @@
   <style>
     body.sn-picture-home{background:#071b33;color:#fff;min-height:100vh}
     .sn-picture-home .topband{display:none}
-    .sn-single-image{margin:0;background:#071b33}
+    .sn-single-image{margin:0;background:#071b33;position:relative}
     .sn-single-image img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;background:#071b33}
+    /* Four click areas are aligned to the four illustrated cards, right to left. */
+    .sn-image-actions{position:absolute;z-index:2;left:3.9%;right:3.9%;bottom:4.2%;height:28.2%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1%}
+    .sn-image-actions a{display:block;border-radius:20px;cursor:pointer;outline-offset:-5px}
+    .sn-image-actions a:hover{box-shadow:inset 0 0 0 3px #8cd8ff77}
+    .sn-image-actions a:focus-visible{outline:4px solid #fff;box-shadow:0 0 0 3px #0a68a7}
+    @media(max-width:700px){.sn-image-actions a{border-radius:8px}}
     .sn-home-bottom{border-top:1px solid #264a69;background:#071b33;padding:25px 0 36px}
     .sn-home-bottom .wrap{max-width:1220px}
     .sn-link-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
@@ -29,6 +35,12 @@
     <h1 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap">سامان نیرو | راهکارهای جامع انرژی و نیروگاهی</h1>
     <figure class="sn-single-image">
       <img src="assets/samannirou-home-banner.webp" alt="سامان نیرو؛ نیروگاه گازسوز با چهار مولد و چهار خروجی اگزوز، ایستگاه گاز محصور و چهار حوزه فعالیت: احداث نیروگاه، تأمین ژنراتور، تجهیزات جانبی و قطعات نیروگاهی" width="1672" height="941" fetchpriority="high" onerror="this.onerror=null;this.src='assets/amol.webp'">
+      <nav class="sn-image-actions" aria-label="ورود به صفحه هر حوزه از طریق تصویر">
+        <a href="services.html" aria-label="احداث نیروگاه؛ ورود به صفحه خدمات مهندسی و احداث نیروگاه" title="احداث نیروگاه"></a>
+        <a href="shop.html#generators" aria-label="تأمین ژنراتورهای تولید برق؛ مشاهده انواع ژنراتور و ثبت استعلام" title="تأمین ژنراتور"></a>
+        <a href="shop.html#special-parts" aria-label="قطعات حوزه نیروگاهی؛ مشاهده قطعات و ثبت استعلام" title="قطعات نیروگاهی"></a>
+        <a href="shop.html#auxiliary" aria-label="تجهیزات جانبی نیروگاهی؛ مشاهده تجهیزات و ثبت استعلام" title="تجهیزات جانبی"></a>
+      </nav>
     </figure>
     <nav class="sn-home-bottom" aria-label="دسترسی به بخش‌های اصلی سامان نیرو">
       <div class="wrap">
