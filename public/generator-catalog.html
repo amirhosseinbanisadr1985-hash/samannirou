@@ -3,75 +3,87 @@
 <title>کاتالوگ ژنراتورها | سامان نیرو</title><meta name="description" content="مرور نمونه مدل‌ها و منابع فروش ژنراتورهای گازسوز، دیزلی و موتوربرق کوچک، همراه با درخواست استعلام در سامان نیرو.">
 <link rel="stylesheet" href="style.css">
 <style>
+.gas-filters{display:flex;flex-wrap:wrap;gap:12px;margin:17px 0}.gas-filters select,.gas-filters input{padding:10px 12px;border:1px solid #c6d9e7;border-radius:9px;min-width:170px;background:#fff}.gas-model-card .catalog-body{gap:8px}.gas-brand{color:#14719d;font:800 12px Arial,sans-serif}.gas-power{color:#0a4b70;font-size:23px}.gas-condition{color:#317a70!important;font-weight:700}.gas-quote-action{display:block;text-align:center;padding:11px;border:1px solid #accde2;border-radius:9px;color:#0b628d;font-size:12px;font-weight:800}
+
 body{background:#f4f8fc}.catalog-header{background:#071d35;color:white}.catalog-header .wrap{padding:21px 0;display:flex;align-items:center;justify-content:space-between;gap:14px}.catalog-header a{color:#eaf5ff}.catalog-head{background:linear-gradient(120deg,#0b3153,#071c33);color:white;padding:55px 0}.catalog-head h1{font-size:clamp(29px,4vw,47px);line-height:1.55}.catalog-head p{max-width:760px;color:#c9e0ed}.catalog-menu{display:flex;gap:10px;flex-wrap:wrap;margin:25px 0}.catalog-menu a{background:#fff;border:1px solid #cfe0ec;padding:9px 16px;border-radius:20px;font-size:12px;color:#125577;font-weight:800}.catalog-menu a[aria-current="page"]{background:#1474a9;color:white}.catalog-page{padding:45px 0 90px}.catalog-intro{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.catalog-intro p{color:#567082}.catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:27px}.catalog-card{background:white;border:1px solid #d5e5ee;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}.catalog-card img{width:100%;height:175px;object-fit:cover}.catalog-body{padding:20px;display:flex;flex-direction:column;flex:1}.catalog-body h2{font-size:18px;line-height:1.7;margin:5px 0}.catalog-body p{color:#637b8d;font-size:13px;margin:9px 0}.catalog-price{background:#eef6fa;border-radius:9px;padding:12px;font-size:13px;margin:12px 0}.catalog-price strong{color:#126b9e;font-size:17px;display:block}.catalog-action{display:block;background:#126e9f;color:white!important;border-radius:9px;text-align:center;padding:11px;font-size:12px;font-weight:800;margin-top:auto}.catalog-source{font-size:11px;color:#637788}.catalog-notice{margin:20px 0;padding:16px 21px;border-radius:12px;background:#e8f2f8;color:#345a73;font-size:13px}.catalog-references{display:flex;gap:10px;flex-wrap:wrap}.catalog-references a{border:1px solid #9ec6de;border-radius:9px;padding:10px 15px;color:#145d84;background:#fff;font-size:13px}.catalog-rfq{margin-top:42px;padding:23px;background:#0a2b47;color:white;border-radius:17px}.catalog-rfq a{display:inline-block;background:#e8b76a;color:#061a2f;border-radius:9px;padding:11px 20px;font-weight:800;margin-top:10px}.catalog-loading{color:#637b8d;padding:25px}.catalog-empty{padding:32px;background:#fff;border:1px solid #d6e5ee;border-radius:16px;color:#486779;grid-column:1/-1}.catalog-footnote{font-size:12px;color:#677989;line-height:2;margin:25px 0}.catalog-price small{display:block;color:#567084;font-size:10px}
 @media(max-width:850px){.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.catalog-grid{grid-template-columns:1fr}.catalog-header .wrap{flex-direction:column;align-items:flex-start}}
 </style></head>
 <body><header class="catalog-header"><div class="wrap"><a href="index.html"><strong>سامان نیرو | SAMAN NIRO</strong></a><nav><a href="generators.html">بازگشت به ژنراتورها</a> · <a href="contact.html#rfq">ثبت استعلام</a></nav></div></header>
-<main><section class="catalog-head"><div class="wrap"><span>GENERATOR CATALOG</span><h1 id="pageTitle">مشاهده انواع ژنراتورها</h1><p>نمونه مدل‌های قابل جست‌وجو در منابع فروش؛ قیمت نهایی و امکان تأمین تنها پس از بررسی کارشناسی اعلام می‌شود.</p></div></section>
-<div class="wrap catalog-page"><nav id="categories" class="catalog-menu" aria-label="انواع ژنراتور"></nav><div class="catalog-intro"><div><h2>مدل‌ها و پیشنهادهای قابل بررسی</h2><p id="catalogStatus" role="status">در حال بررسی منابع اطلاعات...</p></div></div>
+<main><section class="catalog-head"><div class="wrap"><span>GENERATOR CATALOG</span><h1 id="pageTitle">مشاهده انواع ژنراتورها</h1><p>مدل‌های مرجع سازندگان با مشخصات فنی و صفحه اختصاصی هر مدل؛ دستگاه‌های نو و کارکرده فقط پس از بررسی مدارک و شرایط تأمین استعلام می‌شوند.</p></div></section>
+<div class="wrap catalog-page"><nav id="categories" class="catalog-menu" aria-label="انواع ژنراتور"></nav><div class="catalog-intro"><div><h2>مدل‌های واقعی و مشخصات فنی</h2><p id="catalogStatus" role="status">در حال بررسی منابع اطلاعات...</p></div></div>
 <p id="fxInfo" class="catalog-notice" style="margin-top:0" role="status">نرخ دلار و یورو از TGJU به ریال دریافت، به تومان تبدیل و با ضریب ۱٫۰۵ محاسبه می‌شود؛ قیمت کالا نیز در ضریب ۱٫۱۰ ضرب می‌شود. در صورت قطع منبع، قیمت نمایش داده نمی‌شود.</p><div class="catalog-grid" id="catalogGrid"><p class="catalog-loading">در حال دریافت اطلاعات...</p></div>
 <div class="catalog-notice">قیمت‌های خارجی، در صورت اتصال مجاز API و دریافت معتبر نرخ TGJU، فقط «قیمت محاسباتی اولیه» هستند؛ هزینه حمل، گمرک، مالیات، کارمزد و شرایط تحویل در آن منظور نشده و قیمت قطعی فروش محسوب نمی‌شوند.</div>
-<h2>جست‌وجوی مستقیم در منابع</h2><div class="catalog-references" id="sourceLinks"></div>
+<h2>منابع رسمی مشخصات فنی</h2><div class="catalog-references" id="sourceLinks"></div>
 <div class="catalog-rfq"><h2>مدل یا مشخصات موردنظرت را پیدا نکردی؟</h2><p>نام برند، مدل، توان و تعداد را در فرم استعلام وارد کن تا کارشناسان سامان نیرو امکان تأمین را بررسی کنند.</p><a id="quoteCategory" href="contact.html#rfq">ثبت درخواست استعلام تخصصی ←</a></div>
 <p class="catalog-footnote">سامان نیرو نمایندگی رسمی برندهای ذکرشده یا فروشنده مستقیم آگهی‌های خارجی تلقی نمی‌شود، مگر اینکه در پیشنهاد رسمی جداگانه تأیید شود. اطلاعات بازار از منابع مستقل اخذ می‌شود.</p>
 </div></main>
-<script>
-const groups={
-gas:{title:"ژنراتورهای گازسوز نیروگاهی",q:"gas generator Jenbacher Caterpillar",models:["Jenbacher gas engine generator","Caterpillar natural gas generator","MWM gas generator","INNIO Jenbacher CHP"],rfq:"ژنراتور گازسوز نیروگاهی",image:"assets/generator-gas.webp",ebay:"gas generator jenbacher",divar:"ژنراتور گازسوز"},
-diesel:{title:"ژنراتورهای دیزلی صنعتی",q:"industrial diesel generator 100kW",models:["Cummins diesel generator","Perkins industrial diesel generator","Caterpillar diesel genset","MTU diesel generator"],rfq:"دیزل ژنراتور صنعتی",image:"assets/generator-diesel.webp",ebay:"diesel industrial generator",divar:"دیزل ژنراتور صنعتی"},
-small:{title:"موتوربرق‌های کوچک خانگی و کسب‌وکار",q:"portable gasoline inverter generator",models:["موتوربرق بنزینی قابل حمل","موتوربرق اینورتر کم‌صدا","موتوربرق تک‌فاز خانگی","موتوربرق کوچک فروشگاهی"],rfq:"موتوربرق کوچک خانگی و کسب‌وکار",image:"assets/generator-small.webp",ebay:"portable gasoline generator",divar:"موتور برق"}
+<script type="module">
+import {GAS_MODELS,MODEL_BRANDS} from "./gas-models.js";
+const type=new URLSearchParams(location.search).get("type")||"gas";
+const types={
+ gas:{title:"ژنراتورهای گازسوز نیروگاهی",rfq:"ژنراتور گازسوز نیروگاهی"},
+ diesel:{title:"ژنراتورهای دیزلی صنعتی",rfq:"دیزل ژنراتور صنعتی"},
+ small:{title:"موتوربرق‌های کوچک خانگی و کسب‌وکار",rfq:"موتوربرق کوچک خانگی و کسب‌وکار"}
 };
-const type=new URLSearchParams(location.search).get("type");
-const cat=groups[type]||groups.gas;
-document.title=cat.title+" | سامان نیرو";
-document.getElementById("pageTitle").textContent=cat.title;
-document.getElementById("quoteCategory").href="contact.html?item="+encodeURIComponent(cat.rfq)+"#rfq";
+const selected=types[type]||types.gas;
+document.title=selected.title+" | سامان نیرو";
+document.getElementById("pageTitle").textContent=selected.title;
+document.getElementById("quoteCategory").href="contact.html?item="+encodeURIComponent(selected.rfq)+"#rfq";
 const nav=document.getElementById("categories");
-for(const [id,g] of Object.entries(groups)){const a=document.createElement("a");a.href="?type="+id;a.textContent=g.title;if(g===cat)a.setAttribute("aria-current","page");nav.append(a);}
-const root=document.getElementById("catalogGrid"),status=document.getElementById("catalogStatus");
-fetch("/api/fx",{headers:{"Accept":"application/json"}}).then(r=>r.json()).then(fx=>{
- const el=document.getElementById("fxInfo");
- if(fx.ready)el.textContent="نرخ TGJU (تومان): دلار "+new Intl.NumberFormat("fa-IR").format(fx.USD)+" ← با ۵٪ افزایش: "+new Intl.NumberFormat("fa-IR").format(fx.adjustedUSD)+" | یورو "+new Intl.NumberFormat("fa-IR").format(fx.EUR)+" ← با ۵٪ افزایش: "+new Intl.NumberFormat("fa-IR").format(fx.adjustedEUR)+"؛ زمان دریافت: "+new Date(fx.fetchedAt).toLocaleString("fa-IR")+"؛ این نرخ‌ها برای برآوردند.";
- else el.textContent="نرخ معتبر TGJU در دسترس نیست؛ قیمت تومانی نمایش داده نمی‌شود و استعلام فعال است.";
-}).catch(()=>{document.getElementById("fxInfo").textContent="اتصال TGJU موقتاً در دسترس نیست؛ قیمت‌ها استعلامی است.";});
-const refs=document.getElementById("sourceLinks");
-for(const [name,url] of Object.entries({
-"جست‌وجو در eBay":"https://www.ebay.com/sch/i.html?_nkw="+encodeURIComponent(cat.ebay),
-"جست‌وجو در دیوار":"https://divar.ir/s/iran?q="+encodeURIComponent(cat.divar),
-"جست‌وجو در آمازون":"https://www.amazon.com/s?k="+encodeURIComponent(cat.q)
-})){const a=document.createElement("a");a.textContent=name;a.href=url;a.target="_blank";a.rel="noopener noreferrer";refs.append(a);}
-function node(tag,cls,content){const e=document.createElement(tag);if(cls)e.className=cls;if(content!==undefined)e.textContent=content;return e;}
-function renderSuggestion(title){
-const card=node("article","catalog-card");
-const img=node("img");img.src=cat.image;img.alt="تصویر مفهومی "+cat.title;img.loading="lazy";
-const body=node("div","catalog-body");
-body.append(node("small","catalog-source","مدل برای بررسی و استعلام"),node("h2","",title),node("p","","برای اعلام قیمت و موجودی، بررسی فنی و تأمین لازم است."));
-const price=node("div","catalog-price");price.append(node("strong","","قیمت: نیازمند استعلام"));body.append(price);
-const quote=node("a","catalog-action","استعلام همین مدل ←");quote.href="contact.html?item="+encodeURIComponent(title)+"#rfq";
-body.append(quote);card.append(img,body);root.append(card);
+for(const [id,g] of Object.entries(types)){
+ const a=document.createElement("a");a.href="?type="+id;a.textContent=g.title;
+ if(g===selected)a.setAttribute("aria-current","page");nav.append(a);
 }
-function renderLive(item,meta){
-const card=node("article","catalog-card");
-if(item.image){const img=node("img");img.src=item.image;img.alt=item.title;img.loading="lazy";img.referrerPolicy="no-referrer";card.append(img);}
-const body=node("div","catalog-body");
-body.append(node("small","catalog-source","آگهی مرجع: "+item.source),node("h2","",item.title));
-if(item.originalPrice)body.append(node("p","","قیمت منبع: "+item.originalPrice+" "+item.currency));
-const info=node("div","catalog-price");
-if(item.estimatedToman){info.append(node("strong","","حدود "+new Intl.NumberFormat("fa-IR").format(item.estimatedToman)+" تومان"),node("small","","برآورد بر اساس نرخ TGJU با ۵٪ افزایش نرخ ارز و ۱۰٪ افزایش قیمت کالا؛ بدون حمل و عوارض"));}
-else info.append(node("strong","","قیمت تومانی: استعلام"));
-body.append(info);
-const quote=node("a","catalog-action","استعلام همین مدل ←");quote.href="contact.html?item="+encodeURIComponent(item.title)+"#rfq";body.append(quote);
-if(item.url){const a=node("a","", "مشاهده آگهی منبع");a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";a.style.cssText="font-size:12px;color:#146a9e;margin-top:10px";body.append(a);}
-card.append(body);root.append(card);
+const root=document.getElementById("catalogGrid");
+const status=document.getElementById("catalogStatus");
+const sourceLinks=document.getElementById("sourceLinks");
+document.getElementById("fxInfo")?.remove();
+document.querySelector(".catalog-notice").textContent="این صفحه کاتالوگ فنی است و هیچ قیمت، موجودی یا سال ساخت تأییدنشده‌ای برای فروش نمایش نمی‌دهد؛ دستگاه نو و دست‌دوم فقط با استعلام و مدارک مربوط به همان دستگاه قابل بررسی‌اند.";
+const n=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
+if(type==="gas"){
+ const filters=n("div","gas-filters");
+ const select=n("select");select.setAttribute("aria-label","انتخاب برند");
+ for(const b of ["همه برندها",...MODEL_BRANDS]){const opt=n("option","",b);opt.value=b==="همه برندها"?"all":b;select.append(opt)}
+ const conditions=n("select");conditions.setAttribute("aria-label","وضعیت دستگاه");
+ for(const [value,title] of [["all","تمام وضعیت‌ها"],["new","نو (مشخصات مدل)"],["used","دست‌دوم (استعلام دستگاه)"]]){const opt=n("option","",title);opt.value=value;conditions.append(opt)}
+ const search=n("input");search.type="search";search.placeholder="نام یا کد مدل مانند G3516A یا J620";search.setAttribute("aria-label","جست‌وجوی مدل");
+ filters.append(select,conditions,search);root.before(filters);
+ const render=()=>{
+ root.replaceChildren();
+ const q=search.value.trim().toLowerCase();
+ const found=GAS_MODELS.filter(x=>(select.value==="all"||x.brand===select.value)&&
+ (conditions.value==="all"|| (conditions.value==="used"?x.condition.includes("used"):x.condition.includes("new")))&&
+ (x.brand+" "+x.model+" "+x.electric).toLowerCase().includes(q));
+ for(const item of found){
+ const card=n("article","catalog-card gas-model-card");
+ const body=n("div","catalog-body");
+ const brand=n("div","gas-brand",item.brand);
+ const title=n("h2","",item.model);
+ const power=n("strong","gas-power",new Intl.NumberFormat("fa-IR").format(item.powerKW)+" kWe");
+ const intro=n("p","",item.electric);
+ const cond=n("p","gas-condition",item.condition==="used-inquiry"?"صرفاً استعلام موردی؛ خارج از بازه": "مدل نو / امکان بررسی دستگاه کارکرده");
+ const note=n("p","",item.note);
+ body.append(brand,title,power,intro,cond,note);
+ const a=n("a","catalog-action","مشاهده مشخصات فنی کامل ←");a.href="generator-detail.html?model="+encodeURIComponent(item.id);
+ const ask=n("a","gas-quote-action","درخواست استعلام این مدل ←");ask.href="contact.html?item="+encodeURIComponent(item.brand+" "+item.model)+"#rfq";
+ body.append(a,ask);card.append(body);root.append(card);
+ }
+ status.textContent=found.length+" مدل مرجع؛ اطلاعات مدل با دستگاه موجود برای فروش تفاوت دارد.";
+ if(!found.length)root.append(n("p","catalog-empty","مدلی با این فیلتر پیدا نشد؛ استعلام اختصاصی ثبت کنید."));
+ };
+ select.addEventListener("change",render);conditions.addEventListener("change",render);search.addEventListener("input",render);
+ render();
+ const sources=[
+ ["Caterpillar","https://www.cat.com/en_US/by-industry/electric-power/ep-prod-ser-guide/gas.html"],
+ ["INNIO Jenbacher","https://www.jenbacher.com/en/gas-engines/"],
+ ["MWM","https://www.mwm.net/en/gas-engines-gensets/"],
+ ["Wärtsilä","https://www.wartsila.com/energy/solutions/engine-power-plants/wartsila-34sg-gas-engine"]
+ ];
+ for(const [label,url] of sources){const a=n("a","",label+" | دیتاشیت سازنده");a.href=url;a.target="_blank";a.rel="noopener noreferrer";sourceLinks.append(a);}
+}else{
+ root.replaceChildren();
+ const p=n("p","catalog-empty","این بخش فعلاً بر اساس درخواست استعلام کار می‌کند. کاتالوگ فنی مستقل ژنراتورهای گازسوز فعال شده است؛ برای دیزلی یا موتوربرق کوچک می‌توانید مشخصات دستگاه موردنظر را ثبت کنید.");
+ root.append(p);status.textContent="کاتالوگ فنی در حال تکمیل است.";
 }
-(async()=>{
-try{
-const r=await fetch("/api/generators?type="+encodeURIComponent(type in groups?type:"gas"),{headers:{"Accept":"application/json"}});
-if(!r.ok)throw Error("api failed");
-const data=await r.json();root.replaceChildren();
-if(data.items?.length){for(const item of data.items)renderLive(item,data);status.textContent="مدل‌های یافت‌شده از منابع دارای مجوز دسترسی"; }
-else{for(const title of cat.models)renderSuggestion(title);status.textContent="نمونه مدل‌ها برای درخواست استعلام؛ اتصال زنده قیمت منابع هنوز فعال نشده است.";}
-}catch{root.replaceChildren();for(const title of cat.models)renderSuggestion(title);status.textContent="نمایش مدل‌های مرجع؛ قیمت و موجودی با استعلام بررسی می‌شود.";}
-})();
 </script></body></html>
